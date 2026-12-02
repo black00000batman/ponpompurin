@@ -1,0 +1,10 @@
+POMPOMPURIN - app instalavel (PWA)
+
+1) Hospede esta pasta inteira em um endereco https:
+   - Netlify: entre em app.netlify.com/drop e arraste a pasta.
+   - ou GitHub Pages / Vercel / Cloudflare Pages.
+2) Abra o endereco no celular:
+   - Android (Chrome): menu ⋮ > "Instalar app".
+   - iPhone (Safari): Compartilhar > "Adicionar a Tela de Inicio".
+3) Funciona offline. O progresso fica salvo no proprio aparelho.
+   (O progresso compartilhado entre 2 pessoas so funciona no link do claude.ai.)

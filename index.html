@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<title>Pompompurin — RPG de manutenção</title>
+<style>
+:root{--bg:#fff4d1;--bg2:#ffe28a;--panel:#fffbee;--panel2:#ffefb8;--input:#fff;--text:#4d3322;--muted:#8a6a4f;--line:#efcf7e;--brown:#a2653a;--onbrown:#fff;--gold:#a56a00;--hero1:#ffe27a;--hero2:#ffc94d;--danger:#c23b5a;--accent:#ffd54f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1710;--bg2:#3a2a14;--panel:#2c2117;--panel2:#3a2c1c;--input:#1f1710;--text:#fdf1d6;--muted:#d0b78f;--line:#5c4527;--brown:#e0a45f;--onbrown:#2a1a0c;--gold:#ffd54f;--hero1:#5a4118;--hero2:#3d2b12;--danger:#ff8aa5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1710;--bg2:#3a2a14;--panel:#2c2117;--panel2:#3a2c1c;--input:#1f1710;--text:#fdf1d6;--muted:#d0b78f;--line:#5c4527;--brown:#e0a45f;--onbrown:#2a1a0c;--gold:#ffd54f;--hero1:#5a4118;--hero2:#3d2b12;--danger:#ff8aa5;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at top,var(--bg2) 0,var(--bg) 55%);background-attachment:fixed;font-family:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);padding:18px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.wrap{max-width:1100px;margin:auto}
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px;border:2px solid var(--brown);border-radius:24px;background:linear-gradient(135deg,var(--hero1),var(--hero2));box-shadow:0 5px 0 var(--brown)}
+h1,h2,h3{font-family:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif}h1{margin:0;font-size:clamp(25px,5vw,40px);letter-spacing:.04em}.sub{margin-top:5px;opacity:.85}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{min-width:120px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px}.stat small{display:block;color:var(--muted)}.stat b{font-size:22px}
+.progress{height:10px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:8px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#f5a623,#ffd54f);width:0%;transition:width .4s}
+.boss{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding:14px;border-radius:22px;background:linear-gradient(135deg,#2a1838,#4b2a6b);color:#f5e9ff;border:2px solid #b78cf0;box-shadow:0 5px 0 #7d52b8}
+.boss.hit{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.boss.hit{animation:none}}
+.bavatar{flex:none;width:68px;height:68px;border-radius:50%;background:#14091d;display:grid;place-items:center;font-size:36px;position:relative;border:2px solid #ff8fc1}.bavatar i{position:absolute;top:-10px;right:-6px;font-style:normal;font-size:24px}
+.binfo{flex:1;min-width:0}.bname{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:"Fredoka","Nunito",system-ui,sans-serif}.boss .small{color:#d9c4f5}
+.hp{height:12px;background:#14091d;border-radius:20px;overflow:hidden;margin:6px 0 8px}.hp span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5e9e,#ff8fc1);transition:width .5s}
+.bubble{font-size:13px;background:rgba(255,255,255,.12);padding:7px 11px;border-radius:14px;border-top-left-radius:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab,button{border:2px solid var(--brown);background:var(--accent);color:#4d3322;padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;box-shadow:0 3px 0 var(--brown)}
+.tab{background:var(--panel2);color:var(--text)}.tab.active{background:var(--brown);color:var(--onbrown)}button:hover,.tab:hover{filter:brightness(1.06)}button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brown)}button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button.danger{background:var(--panel);color:var(--danger);border-color:var(--danger);box-shadow:none}.danger{color:var(--danger)}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:16px}.panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:17px;margin-bottom:16px}.panel h2{margin:0 0 12px;font-size:20px}
+.mission{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:13px;margin:9px 0;display:flex;gap:12px;align-items:flex-start}.mission .info{flex:1}.mission h3{margin:0 0 4px;font-size:16px}.meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}.reward{color:var(--gold);font-weight:800;white-space:nowrap;margin-bottom:6px}.mission.done{opacity:.55}.mission.done h3{text-decoration:line-through}.mission button{padding:7px 11px;font-size:13px}
+.tag{display:inline-block;padding:3px 8px;background:var(--panel2);border-radius:999px;color:var(--brown);font-size:11px;font-weight:700}
+input,select,textarea{width:100%;background:var(--input);color:var(--text);border:2px solid var(--line);padding:10px;border-radius:12px;margin:5px 0 10px;font:inherit}label{font-size:13px;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}.shopitem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-bottom:2px dashed var(--line)}.shopitem:last-child{border-bottom:0}.shopform{border-top:2px solid var(--line);margin-top:12px;padding-top:12px}
+.small{font-size:12px;color:var(--muted)}.notice{border-left:4px solid var(--brown);padding:8px 11px;color:var(--muted);font-size:13px;background:var(--panel2);border-radius:8px}.empty{color:var(--muted);padding:20px;text-align:center}.missionlist{display:none}.missionlist.active{display:block}.log{font-size:13px;padding:8px 0;border-bottom:2px dashed var(--line)}.footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:760px){body{padding:10px;padding-top:max(10px,env(safe-area-inset-top))}.layout{grid-template-columns:1fr}.hero{padding:16px}.stat{min-width:100px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.mission{flex-wrap:wrap}}
+</style>
+<meta name="theme-color" content="#FFC94D"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pompompurin"></head>
+<body><div class="wrap">
+<header class="hero">
+<div><h1><svg viewBox="0 0 140 140" width="44" height="44" style="vertical-align:middle;margin-right:8px" aria-hidden="true"><rect width="140" height="140" rx="30" fill="#FFF4D1"/><ellipse cx="70" cy="112" rx="46" ry="8" fill="#FFFFFF" stroke="#A2653A" stroke-width="2"/><path d="M38 62H102L110 100Q110 108 100 108H40Q30 108 30 100Z" fill="#FFC94D" stroke="#A2653A" stroke-width="3"/><ellipse cx="70" cy="62" rx="33" ry="10" fill="#A2653A"/><rect x="38" y="62" width="10" height="16" rx="5" fill="#A2653A"/><rect x="62" y="62" width="10" height="22" rx="5" fill="#A2653A"/><rect x="88" y="62" width="10" height="12" rx="5" fill="#A2653A"/><circle cx="70" cy="46" r="8" fill="#E5476B"/><path d="M70 38Q74 28 80 26" fill="none" stroke="#5C8A3A" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="92" r="3" fill="#4D3322"/><circle cx="82" cy="92" r="3" fill="#4D3322"/><path d="M64 97Q70 102 76 97" fill="none" stroke="#4D3322" stroke-width="2" stroke-linecap="round"/></svg>POMPOMPURIN</h1><div class="sub">Sua casa é a base. Cada tarefa é um passinho — e o pudim agradece. 🍮</div></div>
+<div class="stats">
+<div class="stat"><small>🪙 Saldo</small><b id="coins">0 XC</b></div>
+<div class="stat"><small>⭐ Nível</small><b id="level">1</b><div class="small" id="title">Aprendiz</div></div>
+<div class="stat"><small>✨ XP</small><b id="xp">0</b><div class="progress"><span id="xpbar"></span></div></div>
+</div></header>
+<section class="boss" id="boss"><div class="bavatar">😈<i>🎀</i></div><div class="binfo"><div class="bname"><b id="bossName"></b><span class="small" id="bossHp"></span></div><div class="hp"><span id="hpbar"></span></div><div class="bubble" id="bossSay"></div></div></section>
+<div class="tabs">
+<button class="tab active" data-tab="missions">📜 Missões</button><button class="tab" data-tab="shop">🛒 Loja</button><button class="tab" data-tab="create">➕ Criar missão</button><button class="tab" data-tab="achievements">🏆 Conquistas</button><button class="tab" data-tab="history">📖 Histórico</button>
+</div>
+<div class="layout">
+<main>
+<section id="missions" class="missionlist active">
+<div class="panel"><h2>Missões disponíveis</h2><div class="small">Modelo inicial: tarefas de manutenção, pequenos reparos e melhorias. Marque como concluída para receber moedas e XP — e atacar a chefe Kuromi!</div>
+<div id="missionContainer"></div></div>
+</section>
+<section id="shop" class="missionlist"><div class="panel"><h2>Loja de recompensas</h2><div id="shopContainer"></div><div class="shopform"><h3>Adicionar recompensa</h3><input id="rName" placeholder="Nome da recompensa"><input id="rCost" type="number" min="1" placeholder="Preço em XC"><button type="button" onclick="addReward()">Adicionar à loja</button></div><div class="notice">Crie recompensas pessoais. O saldo não é dinheiro real.</div></div></section>
+<section id="create" class="missionlist"><div class="panel"><h2>Montar missão modular</h2>
+<form id="missionForm"><div class="formgrid">
+<div class="full"><label>Nome da missão</label><input id="mName" required placeholder="Ex.: Organizar caixa de ferramentas"></div>
+<div><label>Categoria</label><select id="mCat"><option>Manutenção</option><option>Organização</option><option>Limpeza</option><option>Montagem</option><option>Jardinagem</option><option>Projeto DIY</option><option>Estudo</option><option>Bem-estar</option><option>Personalizada</option></select></div>
+<div><label>Dificuldade</label><select id="mDiff"><option value="1">Fácil</option><option value="2">Média</option><option value="3">Difícil (planejar)</option></select></div>
+<div><label>Moedas (XC)</label><input id="mCoins" type="number" min="1" value="15" required></div>
+<div><label>XP</label><input id="mXP" type="number" min="1" value="15" required></div>
+<div><label>Frequência</label><select id="mFreq"><option>Única</option><option>Diária</option><option>Semanal</option><option>Mensal</option><option>Quando necessário</option></select></div>
+<div class="full"><label>Descrição / checklist</label><textarea id="mDesc" rows="3" placeholder="Passos, materiais, ou critérios para considerar concluída"></textarea></div>
+<div class="full"><label><input id="mSafe" type="checkbox" style="width:auto;margin-right:5px"> Missão requer supervisão/ajuda profissional (eletricidade, altura, ferramentas perigosas etc.)</label></div>
+</div><button type="submit">Adicionar missão</button></form></div></section>
+<section id="achievements" class="missionlist"><div class="panel"><h2>Conquistas</h2><div id="achContainer"></div></div></section>
+<section id="history" class="missionlist"><div class="panel"><h2>Registro de progresso</h2><div id="historyContainer"></div><button id="reset" class="danger">Reiniciar progresso</button></div></section>
+</main>
+<aside>
+<div class="panel"><h2>🧰 Quadro de manutenção</h2><div class="notice">Priorize tarefas seguras e de baixo risco. Missões envolvendo eletricidade, gás, trabalho em altura, ferramentas de corte ou reparos estruturais devem ser encaminhadas a um adulto qualificado/profissional.</div></div>
+<div class="panel"><h2>🎖️ Patentes</h2><div id="rankList"></div></div>
+<div class="panel"><h2>📌 Dica do dia</h2><div id="tip">Escolha uma missão pequena e defina o que significa “concluída” antes de começar.</div></div>
+</aside></div><div class="footer">Pompompurin • <span id="saveStatus">💾 Salvo neste navegador</span> — missões, moedas, XP, loja e Kuromi são compartilhados entre as duas pessoas.</div>
+</div>
+<script>
+const defaultMissions=[
+{id:1,name:"Organizar caixa de ferramentas",cat:"Organização",diff:1,coins:15,xp:15,freq:"Única",desc:"Separar, identificar e guardar ferramentas em local apropriado.",safe:false},
+{id:2,name:"Apertar puxadores ou maçanetas simples",cat:"Manutenção",diff:1,coins:15,xp:15,freq:"Quando necessário",desc:"Inspecionar e ajustar apenas peças simples, sem desmontagem complexa.",safe:false},
+{id:3,name:"Trocar feltros/protetores de móveis",cat:"Manutenção",diff:1,coins:10,xp:10,freq:"Única",desc:"Aplicar protetores para evitar riscos e ruídos.",safe:false},
+{id:4,name:"Limpar filtros acessíveis",cat:"Manutenção",diff:1,coins:20,xp:20,freq:"Mensal",desc:"Limpar filtros removíveis conforme manual do aparelho.",safe:false},
+{id:5,name:"Montar organizador ou móvel pequeno",cat:"Montagem",diff:2,coins:35,xp:30,freq:"Única",desc:"Seguir o manual, organizar peças e pedir ajuda quando necessário.",safe:true},
+{id:6,name:"Organizar cabos e fios externos",cat:"Organização",diff:1,coins:15,xp:15,freq:"Única",desc:"Organizar cabos sem abrir equipamentos ou mexer em circuitos.",safe:false},
+{id:7,name:"Limpar rejunte e áreas de difícil acesso",cat:"Limpeza",diff:2,coins:25,xp:25,freq:"Quando necessário",desc:"Usar produtos adequados, ventilação e não misturar químicos.",safe:false},
+{id:8,name:"Revisar e organizar despensa",cat:"Organização",diff:1,coins:20,xp:20,freq:"Semanal",desc:"Verificar validade e reorganizar itens.",safe:false},
+{id:9,name:"Cuidar do jardim e remover folhas",cat:"Jardinagem",diff:1,coins:20,xp:20,freq:"Semanal",desc:"Recolher folhas e cuidar de plantas em tarefas simples.",safe:false},
+{id:10,name:"Planejar melhoria de um cômodo",cat:"Projeto DIY",diff:2,coins:30,xp:30,freq:"Única",desc:"Medir, fazer lista de materiais e orçamento.",safe:false},
+{id:11,name:"Inspecionar sinais de vazamento visível",cat:"Manutenção",diff:1,coins:20,xp:20,freq:"Mensal",desc:"Observar torneiras, sifões e manchas; registrar e chamar profissional se necessário.",safe:false},
+{id:12,name:"Limpar área externa e organizar",cat:"Limpeza",diff:1,coins:25,xp:20,freq:"Semanal",desc:"Recolher lixo, varrer e guardar itens.",safe:false}
+];
+const rewards=[{id:"r1",name:"30 min de lazer / jogo",cost:100},{id:"r2",name:"Noite de filme",cost:150},{id:"r3",name:"Lanche especial",cost:200},{id:"r4",name:"Fundo para algo desejado",cost:500}];
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+const KEY="lifequest_save",TH=[0,200,500,900,1500,2500,4000,6000],TT=["Aprendiz","Explorador","Aventureiro","Técnico","Especialista","Mestre de Obras","Lenda da Base","Guardião"];
+const tips=["Escolha uma missão pequena e defina o que significa “concluída” antes de começar.","Separe 10 minutos: muita coisa se resolve em pouco tempo.","Tire uma foto antes e depois — ver o progresso motiva.","Junte todas as ferramentas antes de começar.","Dúvida em algo elétrico, de gás ou em altura? Chame um profissional."];
+const fresh=()=>({coins:0,earned:0,xp:0,missions:clone(defaultMissions),doneAt:{},count:0,history:[],customRewards:[],boss:{hp:100,max:100,level:1},bossWin:false});
+function load(){try{return norm(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){return fresh()}}
+function norm(s){try{if(!s||typeof s!=="object")return fresh();s={...fresh(),...s};s.boss={...fresh().boss,...s.boss};
+if(Array.isArray(s.done)){s.done.forEach(id=>s.doneAt[id]=Date.now());s.count=s.done.length;delete s.done}
+if(!s.earned)s.earned=s.coins;return s}catch(e){return fresh()}}
+let state=load();
+let cloud=null,cloudT=null;
+function setStatus(t){let e=document.getElementById("saveStatus");if(e)e.textContent=t}
+function save(){state.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render();
+if(cloud){setStatus("☁️ Salvando…");clearTimeout(cloudT);cloudT=setTimeout(pushCloud,500)}else setStatus("💾 Salvo neste navegador")}
+async function pushCloud(){try{await cloud.set({json:JSON.stringify(state),updated:state.updated});setStatus("👥 Progresso compartilhado e salvo")}catch(e){setStatus("💾 Salvo neste navegador (compartilhamento indisponível)")}}
+function adopt(r){state=r;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render()}
+function parse(d){try{return d&&d.json?norm(JSON.parse(d.json)):null}catch(e){return null}}
+(async()=>{try{let db=await claude.use("db"),u=await claude.use("user");if(!db||!u)return;let id=await u.id();if(!id)return;
+let ref=db.collection("shared").doc("save"),snap=await ref.get(),remote=snap.exists?parse(snap.data()):null;
+if(remote)adopt(remote);else{try{let ps=await db.collection("data/users/"+id).doc("save").get(),pr=ps.exists?parse(ps.data()):null;if(pr&&(pr.updated||0)>(state.updated||0))adopt(pr)}catch(e){}
+cloud=ref;await pushCloud()}
+cloud=ref;setStatus("👥 Progresso compartilhado e salvo");
+ref.onSnapshot(s=>{if(s.metadata&&s.metadata.hasPendingWrites)return;let r=s.exists&&parse(s.data());if(r&&(r.updated||0)>(state.updated||0)){adopt(r);setStatus("👥 Atualizado pela outra pessoa")}},()=>{})
+}catch(e){}})();
+function levelInfo(xp){let lvl=1;for(let i=1;i<TH.length;i++)if(xp>=TH[i])lvl=i+1;let base=TH[lvl-1],next=TH[lvl]||base+2000;return{lvl,title:TT[lvl-1],next,progress:Math.min(100,Math.max(0,(xp-base)/(next-base)*100))}}
+function log(msg){state.history.unshift({date:new Date().toLocaleString("pt-BR"),msg});state.history=state.history.slice(0,80)}
+function isDone(m){let t=state.doneAt[m.id];if(!t||m.freq==="Quando necessário")return false;let n=new Date();
+if(m.freq==="Diária")return new Date(t).toDateString()===n.toDateString();
+if(m.freq==="Semanal")return n-t<7*864e5;
+if(m.freq==="Mensal")return n-t<30*864e5;
+return true}
+function complete(id){let m=state.missions.find(x=>x.id===id);if(!m||isDone(m))return;if(m.safe&&!confirm("Esta missão exige supervisão/ajuda profissional. Confirme que você tem apoio adequado e que a tarefa é segura. Concluir mesmo assim?"))return;state.doneAt[id]=Date.now();state.count++;state.coins+=m.coins;state.earned+=m.coins;state.xp+=m.xp;log(`Missão concluída: ${m.name} (+${m.coins} XC, +${m.xp} XP)`);hitBoss(m);save()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let bossFx=false;
+const say={hi:["Hmph! Você acha que dá conta dessa bagunça toda? Duvido~","Minha desordem é imbatível. Pode desistir!","Ihihi, essa casa vai ser minha!"],mid:["Ei! Isso doeu… quem te ensinou a arrumar assim?","Tá, você é boa… mas ainda não ganhou!","Não pense que acabou, hein!"],lo:["N-não! Minha bagunça está sumindo…!","Mais uma missão e eu… hmph, nem pensar!","Para com isso, está tudo tão arrumado que dá até arrepio!"],win:["Tá bom, tá bom… você venceu. Mas eu volto mais forte!","Grr! Foi só sorte. Na próxima eu trago mais bagunça!"]};
+function hitBoss(m){let b=state.boss;state.bossWin=false;b.hp-=m.xp;bossFx=true;if(b.hp<=0){let bonus=50*b.level;state.coins+=bonus;state.earned+=bonus;log(`🎀 Chefe Kuromi derrotada! Bônus de +${bonus} XC`);b.level++;b.max=100+60*(b.level-1);b.hp=b.max;state.bossWin=true}}
+function renderBoss($){let b=state.boss,p=Math.max(0,b.hp/b.max),k=state.bossWin?"win":p>.66?"hi":p>.33?"mid":"lo",a=say[k];
+$("bossName").textContent="Kuromi · Chefe Nv."+b.level;$("bossHp").textContent="❤️ "+Math.max(0,b.hp)+" / "+b.max+" HP";$("hpbar").style.width=p*100+"%";$("bossSay").textContent="“"+a[(state.count+b.level)%a.length]+"”";
+if(bossFx){let e=$("boss");e.classList.remove("hit");void e.offsetWidth;e.classList.add("hit");bossFx=false}}
+function render(){let li=levelInfo(state.xp),$=id=>document.getElementById(id);renderBoss($);
+$("coins").textContent=state.coins+" XC";$("level").textContent=li.lvl;$("title").textContent=li.title;$("xp").textContent=state.xp+" / "+li.next;$("xpbar").style.width=li.progress+"%";
+let mc=$("missionContainer");mc.innerHTML=state.missions.length?"":'<div class="empty">Nenhuma missão. Crie uma na aba “Criar missão”.</div>';
+state.missions.forEach(m=>{let done=isDone(m),div=document.createElement("div");div.className="mission"+(done?" done":"");
+div.innerHTML=`<div class="info"><h3>${esc(m.name)}</h3><div class="meta"><span class="tag">${esc(m.cat)}</span><span>${["","Fácil","Média","Difícil"][m.diff]||"Personalizada"}</span><span>${esc(m.freq||"Única")}</span>${m.safe?'<span class="tag">⚠️ Supervisão</span>':""}</div><div class="small">${esc(m.desc||"Sem descrição")}</div></div><div><div class="reward">🪙 ${m.coins} · ✨ ${m.xp}</div><button ${done?"disabled":""} onclick="complete(${m.id})">${done?"Concluída":"Concluir"}</button> <button class="danger" onclick="deleteMission(${m.id})" title="Excluir missão" aria-label="Excluir missão">✕</button></div>`;mc.appendChild(div)});
+let shop=$("shopContainer");shop.innerHTML="";[...rewards,...state.customRewards].forEach(r=>{let d=document.createElement("div");d.className="shopitem";d.innerHTML=`<div><b>${esc(r.name)}</b><div class="small">${r.cost} XC</div></div><button ${state.coins<r.cost?"disabled":""} onclick="buy('${r.id}')">Comprar</button>`;shop.appendChild(d)});
+let ach=[["Primeiro reparo",state.count>=1],["5 missões",state.count>=5],["10 missões",state.count>=10],["Acumulador (250 XC ganhas)",state.earned>=250],["Nível 3",li.lvl>=3],["Derrotar a Kuromi",state.boss.level>=2]];
+$("achContainer").innerHTML=ach.map(a=>`<div class="shopitem"><span>${a[1]?"🏅":"🔒"} ${a[0]}</span><span>${a[1]?"Desbloqueada":"Em progresso"}</span></div>`).join("");
+$("historyContainer").innerHTML=state.history.length?state.history.map(h=>`<div class="log"><span class="small">${esc(h.date)}</span><br>${esc(h.msg)}</div>`).join(""):'<div class="empty">Ainda não há registros.</div>';
+$("rankList").innerHTML=TT.map((t,i)=>`<div class="small" style="padding:5px${i+1===li.lvl?";color:var(--gold)":""}">Nível ${i+1} · ${t} (${TH[i]} XP)</div>`).join("");
+$("tip").textContent=tips[Math.floor(Date.now()/864e5)%tips.length]}
+function deleteMission(id){if(confirm("Excluir esta missão?")){state.missions=state.missions.filter(m=>m.id!==id);delete state.doneAt[id];save()}}
+function buy(id){let r=[...rewards,...state.customRewards].find(x=>x.id===id);if(!r||state.coins<r.cost)return;if(confirm(`Comprar “${r.name}” por ${r.cost} XC?`)){state.coins-=r.cost;log(`Recompensa resgatada: ${r.name} (-${r.cost} XC)`);save()}}
+function addReward(){let n=document.getElementById("rName"),c=document.getElementById("rCost"),name=n.value.trim(),cost=Number(c.value);if(!name||!(cost>=1))return alert("Preencha nome e preço.");state.customRewards.push({id:"custom"+Date.now(),name,cost});n.value="";c.value="";save()}
+document.getElementById("missionForm").addEventListener("submit",e=>{e.preventDefault();let v=id=>document.getElementById(id).value;let m={id:Date.now(),name:v("mName").trim(),cat:v("mCat"),diff:Number(v("mDiff")),coins:Number(v("mCoins")),xp:Number(v("mXP")),freq:v("mFreq"),desc:v("mDesc").trim(),safe:document.getElementById("mSafe").checked};if(!m.name||!(m.coins>=1)||!(m.xp>=1))return;state.missions.push(m);log("Missão criada: "+m.name);e.target.reset();save();document.querySelector('[data-tab="missions"]').click()});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".missionlist").forEach(x=>x.classList.remove("active"));t.classList.add("active");document.getElementById(t.dataset.tab).classList.add("active")}));
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Apagar todo o progresso (vale para as duas pessoas) e restaurar as missões iniciais?")){state=fresh();save()}});
+render();
+</script><script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}))</script></body></html>
